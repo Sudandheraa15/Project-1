@@ -1,0 +1,45 @@
+-- Create Database
+CREATE DATABASE testcase_project;
+
+-- Use Database
+USE testcase_project;
+
+-- Create Table for Test Cases
+CREATE TABLE testcases (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    test_case_id VARCHAR(20),
+    project_name VARCHAR(100),
+    module_name VARCHAR(100),
+    test_scenario TEXT,
+    test_steps TEXT,
+    expected_result TEXT,
+    status VARCHAR(20),
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert Sample Data
+INSERT INTO testcases 
+(test_case_id, project_name, module_name, test_scenario, test_steps, expected_result, status)
+VALUES
+('TC001','Online Banking','Login','Verify login with valid credentials',
+'1. Open website
+2. Enter username
+3. Enter password
+4. Click login',
+'User should login successfully','Pass'),
+
+('TC002','Online Banking','Login','Verify login with invalid password',
+'1. Open website
+2. Enter username
+3. Enter wrong password
+4. Click login',
+'System should show error message','Fail'),
+
+('TC003','E-Commerce','Signup','Verify user registration',
+'1. Open signup page
+2. Enter details
+3. Click register',
+'User account should be created','Pass');
+
+-- View Stored Data
+SELECT * FROM testcases;
